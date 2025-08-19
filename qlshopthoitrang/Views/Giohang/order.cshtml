@@ -1,0 +1,88 @@
+﻿@using qlshopthoitrang.Models;
+
+@{ 
+    ViewBag.Title = " Đơn đặt hàng ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*}<h2 style="text-align:center">Thông tin bán hàng </h2>
+<table align="center" border="1">
+    <tr style="text-align:center;font-weight:bold">
+        <td> Mã sản phẩm</td>
+        <td> Tên sản phẩm </td>
+        <td> số lượng</td>
+        <td> Đơn Giá </td>
+        <td> Thành tiền </td>
+    </tr>
+    @foreach(var  in Model)
+            {
+                <tr>
+                    <td class="text-center">@item.MaSP</td>
+                    <td><a target="_blank" href="@Url.Action("Details", "HangHoas", new {id=item.MaSP})">@item.TenSP</a></td>
+                    <td>
+                        <form action="@Url.Action("Update")" method="get">
+                            <input type="hidden" name="MaSP" value="@item.MaSP" />
+                            <input type="number" min="1" name="txtSoluong" value="@item.SoLuong" />
+                            <button type="submit" class="btn btn-success" btn-sm">Cập Nhật </button>
+
+                        </form>
+                    </td>
+                    <td> @item.Dongia.ToString() VND</td>
+                    <td> @item.ThanhTien.ToString() VND</td>
+                    <td>
+                        <a href="@Url.Action("DelcartItem",new {MaSP=item.MaSP})" onclick="return confirm('Xóa sản phẩm này ?');" class="btn btn-danger" btn-sm">Xóa</a>
+                    </td>
+                </tr><tr style="font-weight:bold;text-align:right;color:red">
+        <td colspan="3">số lượng :@ViewBag.Soluong</td>
+        <td colspan="3"> tổng tiền :@String.Format("{0:0,0}",ViewBag.Thanhtien) VND </td>
+    </tr>
+    <tr style="font-weight:bold;color:blue;text-align:right">
+        <td colspan="6">
+
+            @Html.ActionLink(" quay lại giỏ hàng ","Giohang","Index")
+        </td>
+    </tr>
+</table>
+<h2 style="text-align:center">Thông tin đặt hàng </h2>
+@{ 
+    KhachHang kh = (KhachHang)Session["taiKhoan"];
+}
+<table align="center">
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        <tr style="height:40px">
+            <td>Họ Và Tên </td>
+            <td>@kh.TenKH</td>
+        </tr>
+        <tr style="height:40px">
+            <td> Địa Chỉ  </td>
+            <td>@kh.DiaChi</td>
+        </tr>
+        <tr style="height:40px">
+            <td> Điên Thoại </td>
+            <td>@kh.DienThoai</td>
+        </tr>
+        <tr style="height:40px">
+            <td> Ngày Đặt </td>
+            <td style="font-weight:bold" @DateTime.Now.ToShortDateString()></td>
+        </tr>
+        <tr style="height:40px">
+            <td> Ngày Giao Hàng </td>
+            <td style="font-weight:bold">
+                <input type="date" name="Ngaygiao " />
+            </td>
+        </tr>
+        <tr style="height:40px">
+            <td></td>
+            <td><input type="submit" value="Đồng ý đặt hàng "</td>
+        </tr>
+
+    }
+</table>*@
+    <h2> Hoàn Thành Đặt Hàng  </h2>
+<p>
+    Đơn hàng đã được ghi nhận , đơn hàng sẽ được giao cho khách hàng nhanh nhất 
+</p>
+<p>
+    @Html.ActionLink("Về trang chủ ","Index","Home") 
+</p>

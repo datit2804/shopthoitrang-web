@@ -1,0 +1,67 @@
+﻿@model PagedList.PagedList<qlshopthoitrang.Models.HangHoa>
+@using qlshopthoitrang.Models
+@using System.Linq
+@using PagedList.Mvc;
+<link rel="stylesheet" href="~/Content/PagedList.css" />
+
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<main>
+
+    <div class="sale">
+        <h1 style="margin-top: 10px;">
+            Hot Sale
+            <p style="font-size: 20px;"> Xuân 2024  </p>
+
+        </h1>
+
+    </div>
+
+    <style>
+        .sale h1 {
+            text-transform: uppercase;
+            height: 90px;
+            width: 600px;
+            background-color: #fc730d;
+            text-align: center;
+            color: #f9f9f9;
+            font-size: 40px;
+            margin-left: -120px;
+        }
+    </style>
+
+
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-sm-3" style="background-color:lavender;margin-top:5px;text-align:center;">
+                <h3>
+                    @Html.DisplayFor(modelItem => item.TenSP)
+
+                </h3>
+                @Html.Image("../" + item.HinhSP, "alt", "100")<br />
+                @Html.DisplayFor(modelitem => item.Dongia)<br />
+                <a class="btn btn-info btn-sm" href="@Url.Action("Details", "HangHoas", new {id=item.MaSP})">
+                    Xem Chi Tiết
+                </a>
+            </div>
+        }
+    </div>
+
+</main>
+<div>
+
+    Trang@(Model.PageCount<Model.PageNumber?0:Model.PageNumber)/@Model.PageCount
+    @Html.PagedListPager(Model, Page => Url.Action("Index", new
+    {
+    Page,
+        currentFilter = ViewBag.CurrentFilter
+}))
+
+
+</div>
+<st
+

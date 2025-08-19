@@ -1,0 +1,76 @@
+﻿@model List<qlshopthoitrang.Models.Cartitem>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<h2>@ViewBag.Title</h2>
+@if (Model == null)
+{
+    <p class="text-info text-center">
+        Chưa có sản phẩm trong giỏ hàng
+    </p>
+}
+else
+{<div class="row">
+<div class="col-sm-12">
+    <div class="table-responsive">
+        <table class=" table table-bordered">
+            <tr>
+                <th> Mã Hàng </th>
+                <th> Tên Hàng </th>
+                <th> Số Lượng </th>
+                <th> Đơn Giá</th>
+                <th> Thành Tiền </th>
+                <th></th>
+            </tr>
+            
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-center">@item.MaSP</td>
+                        <td><a target="_blank" href="@Url.Action("Details", "HangHoas", new {id=item.MaSP})">@item.TenSP</a></td>
+                        <td>
+                            <form action="@Url.Action("Update")"method="get">
+                                <input type="hidden" name="MaSP" value="@item.MaSP"/>
+                                <input type="number" min="1" name="txtSoluong" value="@item.SoLuong"/>
+                                <button type="submit" class="btn btn-success" btn-sm">Cập Nhật </button>
+
+                            </form>
+                        </td>
+                        <td> @item.Dongia.ToString() VND</td>
+                        <td> @item.ThanhTien.ToString() VND</td>
+                        <td>
+                            <a href="@Url.Action("DelcartItem",new {MaSP=item.MaSP})"onclick="return confirm('Xóa sản phẩm này ?');"class="btn btn-danger" btn-sm">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            <tr>
+                <td></td>
+                <td class="text-right">Tổng Số Lượng </td>
+                <td>@Model.Sum(m=>m.SoLuong)</td>
+                <td class="text-right"> Tổng Thành Tiền </td>
+                <td>@Model.Sum(m=>m.ThanhTien) VND</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="6">
+                    <form action="@Url.Action("order","giohang")" method="get">
+                        Thông tin đặt hàng - Email :<input type="email" name="Email "/>
+                        - Điện Thoại :<input type="text" name="Phone "/>
+                        <input type="submit" value=" Đặt Hàng " class=" btn btn-success btn-sm "/>
+                        <a class="btn btn-success btn-sm" href="@Url.Action("Index","Home")">
+                            Tiếp tục mua hàng
+
+                        </a>
+                    </form>
+                </td>
+            </tr>
+
+                                                          
+            
+        </table>
+     </div>
+ </div>
+</div>
+            }
